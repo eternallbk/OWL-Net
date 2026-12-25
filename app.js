@@ -72,7 +72,7 @@ function showcase(root, scenes, columns) {
     pause.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
     pause.querySelector("path").setAttribute("d", paused ? "M7 4v16l13-8Z" : "M6 5h4v14H6zM14 5h4v14h-4z");
     if (active && !paused && !document.hidden) {
-      timer = setTimeout(() => show(index + 1), 5200);
+      timer = setTimeout(() => show(index + 1), 4500);
     }
   }
   function show(i) {
