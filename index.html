@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://eternallbk.github.io/OWL-Net/assets/sports-mask.jpg">
 <link rel="icon" href="assets/owl.svg">
 <link rel="preload" href="assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="app.js?v=2" defer></script>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -25,49 +25,53 @@
 <header class="wrap">
 <a class="brand" href="#top"><img width="39" height="36" src="assets/owl.svg" alt="">OWL-Net</a>
 <nav><a href="#method">Method</a><a href="#results">Results</a><a href="#dataset">LOVS</a><a href="#cite">Citation</a></nav>
-<a class="external" href="https://github.com/eternallbk/OWL-Net">GitHub <svg><use href="#arrow"/></svg></a>
+
 </header>
 <main>
 <section class="hero wrap">
 <div class="intro">
-<div class="eyebrow"><i></i> ICLR 2027</div>
+<div class="venue"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 20V12M8 20V7M14 20V2M20 20V9M26 20V14"/></svg>ICLR 2027</div>
 <h1>Open-Vocabulary<br>Segmentation<br><em>in the Dark</em></h1>
 <div class="authors"><span>Yutao Hu<sup>1,2*†</sup></span> <span>Bingkun Lin<sup>1,2*</sup></span> <span>Hangfeng Liang<sup>1,2</sup></span> <span>Ying Fu<sup>3</sup></span></div>
-<details class="aff"><summary><sup>1,2</sup> Southeast University &nbsp; <sup>3</sup> Beijing Institute of Technology</summary>
-<div>¹ School of Computer Science and Engineering, Southeast University<br>² Key Laboratory of New Generation Artificial Intelligence Technology and Its Interdisciplinary Applications (Southeast University), Ministry of Education, China<br>³ School of Computer Science and Technology, Beijing Institute of Technology</div></details>
+<ol class="aff">
+<li>School of Computer Science and Engineering, Southeast University</li>
+<li>Key Laboratory of New Generation Artificial Intelligence Technology and Its Interdisciplinary Applications (Southeast University), Ministry of Education, China</li>
+<li>School of Computer Science and Technology, Beijing Institute of Technology</li>
+</ol>
 <div class="notes">* Equal contribution &nbsp;&nbsp; † Corresponding author</div>
 <div class="links">
-<a class="btn primary" href="https://openreview.net/forum?id=RxznlxGg8J"><svg><use href="#paper"/></svg> Paper</a>
-<a class="btn" href="https://github.com/eternallbk/OWL-Net"><svg><use href="#code"/></svg> Code</a>
-<a class="btn" href="#dataset"><svg><use href="#data"/></svg> Dataset</a>
+<a class="btn primary" href="https://openreview.net/forum?id=RxznlxGg8J"><span class="swap" aria-hidden="true"><svg><use href="#paper"/></svg><svg><use href="#arrow"/></svg></span>Paper</a>
+<a class="btn" href="https://github.com/eternallbk/OWL-Net"><span class="swap" aria-hidden="true"><svg><use href="#code"/></svg><svg><use href="#arrow"/></svg></span>Code</a>
+<a class="btn" href="#dataset"><span class="swap" aria-hidden="true"><svg><use href="#data"/></svg><svg><use href="#arrow"/></svg></span>Dataset</a>
 </div>
 </div>
 <div class="explorer" id="explore">
 <div class="compare">
-<img id="reference" src="assets/sports-light.jpg" alt="Normal-light photograph of sports balls" fetchpriority="high">
+<img id="reference" src="assets/sports-dark.jpg" alt="Low-light photograph of sports balls" fetchpriority="high">
 <img id="truth" src="assets/sports-mask.jpg" alt="Ground-truth object masks on the same scene" fetchpriority="high">
-<span id="leftLabel">Normal light</span><span class="rightLabel">Ground truth</span>
+<span id="leftLabel">Low light</span><span class="rightLabel">Ground truth</span>
 <div class="bar"><b><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></b></div>
 <input type="range" aria-label="Reveal the photograph on the left and the ground truth on the right" min="0" max="100" value="42">
 </div>
 <div class="exploreRow"><div id="scenes" role="group" aria-label="LOVS scenes"></div>
-<button id="light" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>Low light</button></div>
-<div class="caption"><span id="sceneName" aria-live="polite">LOVS &nbsp; / &nbsp; 01 &nbsp; Sports balls</span><span>Drag to compare ↔</span></div>
+<div id="light" role="group" aria-label="Reference lighting">
+<button type="button" data-mode="dark" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>Low light</button>
+<button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Normal light</button>
+</div></div>
 </div>
 </section>
 <section class="wrap block" id="method">
-<div class="sectionHead"><div class="eyebrow">01 &nbsp; / &nbsp; Method</div><h2>Learning from RAW.<br><em>Seeing with RGB.</em></h2></div>
+<div class="sectionHead"><div class="eyebrow"><b>01</b>Method</div><h2>Learning from RAW.<br><em>Seeing with RGB.</em></h2></div>
 <div class="explain"><p>In a dark scene, the camera sensor records subtle variations that can disappear when the image is converted to RGB. OWL-Net uses that extra information during training to help a segmentation model recognize objects from a low-light RGB image alone.</p>
 <details class="abstract"><summary>Read the abstract</summary><p>Open-vocabulary segmentation has achieved substantial progress in recent years, yet existing methods are mainly developed for well-illuminated images and suffer significant performance degradation under low-light conditions. In this work, we propose OWL-Net, a RAW-assisted framework for open-vocabulary segmentation in the dark. OWL-Net exploits the fine-grained intensity and structural information preserved in RAW data during training, while requiring only RGB input during inference. Specifically, we introduce a RAW EnCoding (REC) module that represents large-range RAW values as the binary bit sequence and extracts RAW features directly at the bit level, enabling critical details within RAW data to be better preserved during feature extraction. Meanwhile, to avoid the reliance on RAW input during inference, we further develop an RGB Representation Enhancement (RRE) module to progressively recover the overwhelmed details and lift the degraded RGB features to RAW-aware space. In addition, we construct LOVS, a real-world Low-light Open-Vocabulary Segmentation dataset containing 1,000 aligned normal-/low-light image pairs, covering 220 semantic categories with 6,949 object-level masks. Extensive experiments on both synthetic low-light benchmarks and LOVS demonstrate that OWL-Net consistently improves different open-vocabulary segmentation frameworks under low-light conditions, without requiring RAW input or explicit image enhancement during inference.</p></details></div>
 <figure class="wide"><a href="assets/framework.png" aria-label="Open the full-resolution architecture diagram"><img src="assets/framework.png" width="2474" height="1268" loading="lazy" alt="OWL-Net architecture. The RAW branch guides RGB representations during training. The inference path uses only RGB and text."></a><figcaption>Overview of OWL-Net <a class="external" href="assets/framework.png">Full size <svg><use href="#arrow"/></svg></a></figcaption></figure>
-<div class="steps wide"><article><h3>RAW encoding</h3><p>REC decomposes 14-bit sensor measurements into bit planes and weights them using their variability and spatial coherence.</p></article><article><h3>RGB enhancement</h3><p>RRE learns to recover local structures and broader spatial context by aligning RGB features with the RAW representation.</p></article><article><h3>RGB-only inference</h3><p>At inference, the model combines the original and enhanced RGB features with a dark-aware fusion module. The RAW branch is removed.</p></article></div>
+<div class="steps wide"><article><h3><span>REC</span>RAW EnCoding</h3><p>REC decomposes 14-bit sensor measurements into bit planes and weights them using their variability and spatial coherence.</p></article><article><h3><span>RRE</span>RGB Representation Enhancement</h3><p>RRE learns to recover local structures and broader spatial context by aligning RGB features with the RAW representation.</p></article><article><h3><span>RGB-only inference</span>Dark-aware spatial fusion</h3><p>At inference, the model combines the original and enhanced RGB features with a dark-aware fusion module. The RAW branch is removed.</p></article></div>
 </section>
 <section class="wrap block" id="results">
-<div class="sectionHead"><div class="eyebrow">02 &nbsp; / &nbsp; Results</div><h2>Predictions on <em>LOVS</em></h2></div>
+<div class="sectionHead"><div class="eyebrow"><b>02</b>Results</div><h2>Predictions on <em>LOVS</em></h2></div>
 <div class="explain"><p>Compare OpenWorldSAM with and without OWL-Net on the same low-light input. The last panel shows the human annotation over the aligned normal-light photograph.</p></div>
 <div class="wide">
-<div class="tabs" role="group" aria-label="Prediction examples"><button data-example="sink" aria-pressed="true">Sink</button><button data-example="soap" aria-pressed="false">Hand sanitizer</button><button data-example="screen" aria-pressed="false">Kitchen</button></div>
-<div id="predictions" aria-live="polite"></div>
+<div id="predictions" class="showcase" role="region" aria-label="Segmentation comparisons"></div>
 <div class="resultsTable"><table>
 <caption>Segmentation scores on LOVS, from Table 1. Higher is better.</caption>
 <thead><tr><th>Framework</th><th>mIoU</th><th>+ OWL-Net</th><th>hIoU</th><th>+ OWL-Net</th></tr></thead>
@@ -79,14 +83,14 @@
 </tbody></table></div></div>
 </section>
 <section class="wrap block" id="dataset">
-<div class="sectionHead"><div class="eyebrow">03 &nbsp; / &nbsp; Dataset</div><h2><em>LOVS</em></h2><p>Low-light Open-Vocabulary Segmentation</p></div>
+<div class="sectionHead"><div class="eyebrow"><b>03</b>Dataset</div><h2><em>LOVS</em></h2><p>Low-light Open-Vocabulary Segmentation</p></div>
 <div class="explain"><p>We captured each scene twice from a fixed camera position. A 7-stop neutral-density filter reduced the light by a factor of 128 for the second capture. Annotating the brighter image let us label objects that were nearly invisible in the dark.</p></div>
 <div class="stats wide"><div>1,000<small>Aligned image pairs</small></div><div>6,949<small>Object-level masks</small></div><div>220<small>Semantic categories</small></div></div>
-<div class="wide strip"><figure><img loading="lazy" src="assets/tools-light.jpg" alt="Two drills under normal lighting"><figcaption>Normal light</figcaption></figure><figure><img loading="lazy" src="assets/tools-dark.jpg" alt="The same drills in low light"><figcaption>Low light</figcaption></figure><figure><img loading="lazy" src="assets/tools-mask.jpg" alt="Ground-truth annotations for the two drills"><figcaption>Ground truth</figcaption></figure></div>
+<div id="samples" class="wide showcase" role="region" aria-label="Aligned LOVS samples"></div>
 <div class="availability wide"><div><h3>Dataset access</h3><p id="release">Coming soon. The download link will appear here.</p></div><a class="btn" id="download" hidden>Get LOVS ↗</a><a href="#explore" class="external">Explore samples ↑</a></div>
 </section>
 <section class="wrap block" id="cite">
-<div><div class="eyebrow">04 &nbsp; / &nbsp; Citation</div><h2>Cite <em>OWL-Net</em></h2></div>
+<div><div class="eyebrow"><b>04</b>Citation</div><h2>Cite <em>OWL-Net</em></h2></div>
 <div class="bib"><button id="copy" aria-live="polite"><svg><use href="#copy-icon"/></svg><span>Copy BibTeX</span></button>
 <pre id="bib">@inproceedings{hu2027owl,
   title = {Open-Vocabulary Segmentation in the Dark},
